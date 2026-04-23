@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>create page</h1>
+<hr>
+<a href="/">홈으로</a><br>
+<form action="/createProc" method="post">
+    <input type="number" name="empno" min="1" max="9999" placeholder="사원번호"><br>
+    
+    <input type="text" name="ename" maxlength="10" placeholder="사원명"><br>
+    <input type="text" name="job" maxlength="9" placeholder="직함"><br>
+    <select name="mgr">
+    	<option value="">상급자를 선택하세요</option>
+    	<option value="7839">KING</option>
+    	<option value="7566">JONES</option>
+    	<option value="7698">BLAKE</option>
+    	<option value="7782">CLARK</option>
+    	<option value="7902">FORD</option>
+    	<option value="7788">SCOTT</option>
+    </select><br>
+    
+    <label>고용일:</label>
+    <input type="date" name="hiredate"><br>
+    
+    <input type="number" name="sal" placeholder="월급" min="0" max="99999.99" step="0.01"><br>
+    <input type="number" name="comm" placeholder="추가 수당" min="0" max="99999.99" step="0.01"><br>
+    
+    <select name="dept">
+        <option value="">소속 부서를 선택하세요</option>
+        <option value="10">10 (ACCOUNTING)</option>
+        <option value="20">20 (RESEARCH)</option>
+        <option value="30">30 (SALES)</option>
+        <option value="40">40 (OPERATIONS)</option>
+    </select><br><br>
+
+    <input type="submit" value="전송">
+</form>
+</body>
+</html>

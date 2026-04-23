@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>사원 정보 수정</title>
+</head>
+<body>
+    <h2>사원 정보 수정</h2>
+    <form action="/updateProc" method="post">
+        <label>사원번호:</label>
+        <input type="number" name="empno" th:value="${emp.empno}" readonly><br>
+        
+        <label>사원명:</label>
+        <input type="text" name="ename" th:value="${emp.ename}" required maxlength="10"><br>
+        
+        <label>직함:</label>
+        <input type="text" name="job" th:value="${emp.job}" maxlength="9"><br>
+        
+        <label>상급자:</label>
+        <select name="mgr">
+            <option value="">상급자 선택</option>
+            <option value="7839" th:selected="${emp.mgr == 7839}">KING</option>
+            <option value="7566" th:selected="${emp.mgr == 7566}">JONES</option>
+            <option value="7698" th:selected="${emp.mgr == 7698}">BLAKE</option>
+	    	<option value="7782" th:selected="${emp.mgr == 7782}">CLARK</option>
+	    	<option value="7902" th:selected="${emp.mgr == 7902}">FORD</option>
+	    	<option value="7788" th:selected="${emp.mgr == 7788}">SCOTT</option>
+        </select><br>
+        
+        <label>고용일:</label>
+        <input type="date" name="hiredate" th:value="${emp.hiredate}" required><br>
+        
+        <label>월급:</label>
+        <input type="number" name="sal" th:value="${emp.sal}" step="0.01" min="0" max="99999.99"><br>
+        
+        <label>추가수당:</label>
+        <input type="number" name="comm" th:value="${emp.comm}" step="0.01" min="0" max="99999.99"><br>
+        
+        <label>소속 부서:</label>
+        <select name="deptno">
+        	<option value="">소속 부서를 선택하세요</option>
+            <option value="10" th:selected="${emp.dept == 10}">10 (ACCOUNTING)</option>
+            <option value="20" th:selected="${emp.dept == 20}">20 (RESEARCH)</option>
+            <option value="30" th:selected="${emp.dept == 30}">30 (SALES)</option>
+            <option value="40" th:selected="${emp.dept == 40}">40 (OPERATIONS)</option>
+        </select><br><br>
+
+        <input type="submit" value="수정 완료">
+        <a href="/">취소</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>index page</h1>
+<hr>
+<table border=1>
+	<thead>
+	<tr>
+		<th>사원번호</th>
+		<th>이름</th>
+		<th>직함</th>
+		<th>상급자</th>
+		<th>고용일</th>
+		<th>월급</th>
+		<th>추가수당</th>
+		<th>소속 부서 번호</th>
+	</thead>
+	<tbody>
+		<tr th:each="emp : ${emplist}">
+			<td th:text="${emp.empno}"></td>
+			<td th:text="${emp.ename}"></td>
+			<td th:text="${emp.job}"></td>
+			<td th:text="${emp.manager}"></td>
+			<td th:text="${emp.hiredate}"></td>
+			<td th:text="${emp.sal}"></td>
+			<td th:text="${emp.comm}"></td>
+			<td th:text="${emp.dept}"></td>
+			<td>
+				<a th:href="@{/update(empno=${emp.empno})}">수정</a>
+			</td>
+			<td>
+				<a th:href="@{/delete(empno=${emp.empno})}"
+				   onclick="return confirm('정말로 삭제하시겠습니까?')">삭제</a>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<br>
+<a href="/create">새로 생성하기</a>
+</body>
+</html>

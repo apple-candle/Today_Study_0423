@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper namespace="com.example.mapper.EmpMapper">
+	<select id="findAll" resultType="com.example.dto.EmpDto">
+		SELECT * FROM emp
+	</select>
+	
+	<select id="getOneEmp" resultType="com.example.dto.EmpDto">
+		SELECT * FROM emp WHERE empno = #{empno}
+	</select>
+	
+	<insert id="insertEmp" parameterType="int">
+		INSERT INTO emp (empno, ename, job, mgr, hiredate, sal, comm, deptno) 
+		VALUES (#{empno},#{ename},#{job},#{mgr},#{hiredate},#{sal},#{comm},#{dept})
+	</insert>
+	
+	<delete id="deleteById" parameterType="int">
+		DELETE FROM emp
+		WHERE empno = #{empno}
+	</delete>
+	
+	<update id="updateById" parameterType="int">
+		UPDATE emp SET 
+        ename = #{ename},
+        job = #{job},
+        mgr = #{mgr},
+        sal = #{sal},
+        comm = #{comm},
+        deptno = #{dept}   
+        WHERE empno = #{empno}
+	</update>
+</mapper>
